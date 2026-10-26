@@ -1,0 +1,13 @@
+@page
+@model DashboardModel
+@{ ViewData["Title"] = "Dashboard"; }
+<section class="page-heading"><div><p class="eyebrow">TODAY'S OVERVIEW</p><h1>Dashboard</h1><p class="subtle">Recorded sales and payment follow-up.</p></div></section>
+<section class="dashboard-grid">
+    <article class="stat-card accent"><span>Recorded sales</span><strong>@Model.Metrics.RecordedSales.ToString("C2", Model.Ringgit)</strong><small>@Model.Metrics.TransactionCount transactions · excludes voided</small></article>
+    <article class="stat-card"><span>Confirmed collections</span><strong>@Model.Metrics.ConfirmedCollections.ToString("C2", Model.Ringgit)</strong><small>Cash and confirmed QR only</small></article>
+    <article class="stat-card pending"><span>Pending QR</span><strong>@Model.Metrics.PendingAmount.ToString("C2", Model.Ringgit)</strong><small>@Model.Metrics.PendingCount awaiting confirmation</small></article>
+</section>
+<section class="panel"><div class="section-title"><div><h2>Awaiting QR payment</h2><p>Confirm only after you have received payment.</p></div><span class="badge pending-badge">@Model.Pending.Count pending</span></div>
+@if (!Model.Pending.Any()) { <div class="empty-state">No QR payments need attention. Nice work.</div> }
+else { <div class="pending-list">@foreach (var payment in Model.Pending) { <article class="pending-row"><div><strong>@payment.Order.OrderNumber</strong><span>@payment.Order.Items.First().ProductNameSnapshot · @payment.CreatedAt.ToLocalTime().ToString("h:mm tt")</span></div><b>@payment.Amount.ToString("C2", Model.Ringgit)</b><form method="post" asp-page-handler="Confirm"><input type="hidden" name="paymentId" value="@payment.Id" /><button class="button primary" type="submit">Confirm paid</button></form></article> }</div> }
+</section>

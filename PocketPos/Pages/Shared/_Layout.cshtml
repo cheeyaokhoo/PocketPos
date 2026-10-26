@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Pocket POS</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pocketpos-overrides.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PocketPos.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" asp-page="/Index"><span class="brand-mark">P</span><span>Pocket <b>POS</b></span></a>
+            <span class="merchant">Demo Merchant</span>
+        </header>
+        <main class="app-main">@RenderBody()</main>
+        <nav class="bottom-nav" aria-label="Main navigation">
+            <a asp-page="/Index" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "active" : "")"><span>⚡</span>Quick Sale</a>
+            <a asp-page="/Products/Index" class="@(ViewContext.RouteData.Values["page"]?.ToString()?.StartsWith("/Products") == true ? "active" : "")"><span>▦</span>Products</a>
+            <a asp-page="/Transactions/Index" class="@(ViewContext.RouteData.Values["page"]?.ToString()?.StartsWith("/Transactions") == true ? "active" : "")"><span>☷</span>Sales</a>
+            <a asp-page="/Dashboard" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Dashboard" ? "active" : "")"><span>◔</span>Dashboard</a>
+        </nav>
+    </div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+ </body>
+</html>

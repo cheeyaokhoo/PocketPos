@@ -1,0 +1,8 @@
+@page "{id:int}"
+@model PocketPos.Pages.Transactions.DetailModel
+@{ ViewData["Title"] = "Sale details"; var order=Model.Order!; }
+<a class="back-link" asp-page="Index">‹ Back to sales</a>
+<section class="page-heading detail-heading"><div><p class="eyebrow">ORDER DETAILS</p><h1>@order.OrderNumber</h1><p class="subtle">@order.CreatedAt.ToLocalTime().ToString("dddd, dd MMM yyyy · h:mm tt")</p></div><span class="badge @(order.Status=="Voided"?"voided-badge":order.Payment?.Status=="Pending"?"pending-badge":"paid-badge")">@(order.Status=="Voided"?"Voided":order.Payment?.Status)</span></section>
+@if(TempData["Message"] is string msg){<div class="notice">@msg</div>}
+<section class="panel receipt"><div class="receipt-items">@foreach(var item in order.Items){<div><span>@item.Quantity × @item.ProductNameSnapshot</span><b>@item.LineTotal.ToString("C2",Model.Ringgit)</b></div>}</div><div class="receipt-total"><span>Total</span><strong>@order.TotalAmount.ToString("C2",Model.Ringgit)</strong></div><div class="receipt-meta"><span>Payment method</span><b>@(order.Payment?.Method=="QR"?"QR Payment":order.Payment?.Method)</b><span>Payment status</span><b>@(order.Payment?.Status)</b></div></section>
+@if(order.Status!="Voided"){<form method="post" asp-page-handler="Void" class="void-form" onsubmit="return confirm('Void this sale? The order stays in history but is excluded from totals.');"><button class="button danger" type="submit">Void sale</button><p>This keeps the original transaction for your records.</p></form>}

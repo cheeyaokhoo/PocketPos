@@ -1,0 +1,1 @@
+.payment-controls{display:flex;align-items:center;gap:10px}.one-off{font-size:11px;color:#70807c;white-space:nowrap;font-weight:500}.one-off input{width:auto;vertical-align:middle;margin:0 3px 0 0}@media(max-width:650px){.payment-controls{gap:5px}.one-off{font-size:10px}}

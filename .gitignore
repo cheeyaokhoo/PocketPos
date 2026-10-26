@@ -1,0 +1,17 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+
+# Local database and runtime data (created on first run)
+*.db
+*.db-shm
+*.db-wal
+PocketPos/App_Data/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
