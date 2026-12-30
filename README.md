@@ -19,6 +19,18 @@ The important distinction is **when a sale is recorded and when payment is confi
   <img src="docs/screenshots/pending-qr-confirmation.png" width="310" alt="Four outstanding QR payments with individual confirmation buttons">
 </p>
 
+## Live Demo
+
+**[Launch Pocket POS](https://pocketposdemo.runasp.net/)**
+
+Try the mobile-first POS experience directly in your browser.
+No installation or registration is required.
+
+> This is a public portfolio demonstration using fictional
+> product and transaction data. All visitors share the same
+> demo database. QR payment confirmation is simulated;
+> no real payments are processed.
+
 ## Sales and collections
 
 ![Dashboard comparing recorded sales, confirmed collections and pending QR payments](docs/screenshots/dashboard-overview.png)
