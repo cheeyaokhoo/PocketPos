@@ -111,7 +111,7 @@ Possible extensions include multi-item orders, inventory tracking, printable rec
 
 ## Contributors and acknowledgements
 
-[cheeyaokhoo](https://github.com/cheeyaokhoo) independently developed and owns Pocket POS. OpenAI ChatGPT and Codex assisted with technical review, defect remediation, automated testing, dependency security investigation, portfolio preparation and documentation.
+Celebrating the collaboration between Me and GPT throughout the development of PocketPos.
 
 ## License
 
