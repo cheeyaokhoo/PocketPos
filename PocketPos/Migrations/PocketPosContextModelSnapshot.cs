@@ -30,6 +30,9 @@ namespace PocketPos.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("SaleRequestId")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -41,6 +44,9 @@ namespace PocketPos.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("OrderNumber")
+                        .IsUnique();
+
+                    b.HasIndex("SaleRequestId")
                         .IsUnique();
 
                     b.ToTable("Orders");

@@ -1,1 +1,51 @@
 .payment-controls{display:flex;align-items:center;gap:10px}.one-off{font-size:11px;color:#70807c;white-space:nowrap;font-weight:500}.one-off input{width:auto;vertical-align:middle;margin:0 3px 0 0}@media(max-width:650px){.payment-controls{gap:5px}.one-off{font-size:10px}}
+
+/* Keep secondary text readable on tinted panels and status badges. */
+:root { --muted: #50605b; }
+.pending-badge, .section-title > .pending-badge { color: #844a05; }
+.voided-badge { color: #a1352a; }
+.one-off, .switch, .back-link, .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+.one-off { color: var(--muted); font-size: 12px; }
+.one-off input { width: 17px; height: 17px; }
+.button, .segmented button {
+    min-height: 44px;
+    font: 600 13px 'DM Sans', Arial, sans-serif;
+}
+input:not([type=checkbox]), select { min-height: 44px; font: 14px 'DM Sans', Arial, sans-serif; }
+.price-input span { top: 50%; transform: translateY(-50%); }
+.add-product { margin-bottom: 18px; }
+.add-product h2 { margin-bottom: 12px; }
+.switch { cursor: pointer; position: relative; }
+.switch input[type=checkbox] { position: absolute; opacity: 0; margin: 0; }
+.switch input:checked ~ span { background: var(--green); }
+.switch input:checked ~ span::after { left: 13px; }
+.switch span { background: #697c76; }
+:focus-visible, .switch:focus-within, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--darkgreen);
+    outline-offset: 2px;
+}
+html { scroll-padding-bottom: 80px; }
+.detail-heading { align-items: flex-start; }
+.detail-heading h1 { font-family: 'DM Sans', Arial, sans-serif; font-size: 26px; letter-spacing: -.4px; }
+.metrics-strip div { display: flex; flex-direction: column; }
+.metrics-strip strong { margin-top: auto; padding-top: 4px; }
+@media (max-width: 650px) {
+    .payment-picker { display: grid; gap: 10px; }
+    .payment-controls { justify-content: space-between; }
+    .segmented button { padding: 6px 8px; white-space: nowrap; }
+    .product-card { min-height: 96px; padding: 12px; }
+    .bottom-nav a, .metrics-strip span { font-size: 11px; }
+    .section-title { flex-wrap: wrap; gap: 8px; }
+    .section-title .badge { white-space: nowrap; }
+    .detail-heading { flex-direction: column; }
+    .detail-heading h1 { font-size: 20px; }
+    .back-link { margin-bottom: 8px; }
+    .transaction-main strong { font-size: 13px; }
+    .text-link { justify-content: center; }
+    .manage-row .switch { width: auto; flex: 1; }
+    .manage-row .button { width: 126px; }
+}

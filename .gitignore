@@ -15,3 +15,13 @@ PocketPos/App_Data/
 .DS_Store
 Thumbs.db
 *.swp
+*.db-journal
+*.sqlite*
+*.bak
+*.pfx
+*.p12
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+TestResults/

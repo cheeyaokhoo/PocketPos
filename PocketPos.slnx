@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="PocketPos/PocketPos.csproj" />
+  <Project Path="PocketPos.Tests/PocketPos.Tests.csproj" />
 </Solution>
